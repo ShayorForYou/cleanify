@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cleanify</string>
+    <color name="backdrop">#DDE3EA</color>
+    <color name="ink">#0B0B0D</color>
+    <style name="Theme.Cleanify" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/backdrop</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

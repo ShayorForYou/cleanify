@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Renders one README / store image from a plain screenshot. Driven by tools/store_images.sh, which opens this page in a
+  headless Chromium browser with URL parameters and saves a screenshot of it:
+
+    ?shot=home&title=…&subtitle=…   a captioned 1080×1920 image of docs/images/store/screens/home.png
+    ?feature=1                      the 1024×500 feature graphic
+
+  Uses the app's own typeface (Outfit), its ink and the blue and gold light behind its screens.
+-->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Outfit; src: url(../app/src/main/res/font/outfit.ttf); font-weight: 100 900; }
+* { margin: 0; box-sizing: border-box; }
+:root { --ink: #0B0B0D; --muted: #5C626B; --gold: #EDBE68; }
+html, body { color: var(--ink); font-family: Outfit, sans-serif; overflow: hidden; }
+.light { background:
+  radial-gradient(circle at 8% 10%, rgba(157, 191, 230, .95), rgba(157, 191, 230, 0) 52%),
+  radial-gradient(circle at 104% 74%, rgba(211, 160, 47, .75), rgba(211, 160, 47, 0) 46%),
+  radial-gradient(circle at 60% 42%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 48%),
+  linear-gradient(#D5DEE8, #E6E8EB 50%, #DFDDD5); }
+
+/* Captioned shot, 1080 × 1920. */
+.shot { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.shot h1 { position: absolute; top: 122px; width: 100%; text-align: center; font-size: 80px; font-weight: 400; letter-spacing: -2.4px; }
+.shot p { position: absolute; top: 240px; width: 100%; text-align: center; font-size: 37px; color: var(--muted); }
+.frame { position: absolute; left: 130px; top: 370px; width: 820px; height: 1640px; border-radius: 84px; overflow: hidden;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), 0 50px 110px rgba(59, 74, 94, .30); }
+.frame img { display: block; width: 820px; }
+
+/* Feature graphic, 1024 × 500. */
+.feature { position: relative; width: 1024px; height: 500px; overflow: hidden; }
+.copy { position: absolute; left: 68px; top: 92px; width: 480px; }
+.mark { width: 76px; height: 76px; border-radius: 25px; background: var(--ink); display: block; box-shadow: 0 12px 28px rgba(59, 74, 94, .25); }
+.name { margin-top: 24px; font-size: 80px; letter-spacing: -3px; line-height: 1; }
+.line { margin-top: 14px; font-size: 27px; line-height: 1.32; color: var(--muted); }
+.tag { display: inline-block; margin-top: 24px; padding: 9px 17px; border-radius: 11px; font-size: 18px; background: var(--gold); }
+.mini { position: absolute; width: 250px; height: 540px; border-radius: 34px; overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 26px 60px rgba(59, 74, 94, .32); }
+.mini img { display: block; width: 250px; }
+</style></head><body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const root = document.getElementById('root');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const screen = name => `../docs/images/store/screens/${name}.png`;
+if (q.has('feature')) {
+  root.innerHTML = `<div class="feature light"><div class="copy">
+      <svg class="mark" viewBox="0 0 108 108" fill="none">
+        <path d="M69.5 57A17 17 0 1 1 51.5 39" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M67 32C68.1 38.1 69.9 39.9 76 41C69.9 42.1 68.1 43.9 67 50C65.9 43.9 64.1 42.1 58 41C64.1 39.9 65.9 38.1 67 32Z" fill="#EDBE68"/></svg>
+      <div class="name">Cleanify</div>
+      <div class="line">Room for what<br>matters.</div>
+      <div class="tag">No ads · no internet</div></div>
+    <div class="mini" style="left:560px;top:84px;transform:rotate(-4deg)"><img src="${screen('similar')}"></div>
+    <div class="mini" style="left:738px;top:44px;transform:rotate(3deg)"><img src="${screen('home')}"></div></div>`;
+} else {
+  root.innerHTML = `<div class="shot light"><h1>${esc(q.get('title') || '')}</h1><p>${esc(q.get('subtitle') || '')}</p>
+    <div class="frame"><img src="${screen(q.get('shot'))}"></div></div>`;
+}
+</script>
+</body></html>
