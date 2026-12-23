@@ -28,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -56,9 +55,10 @@ fun HomeScreen(model: CleanViewModel, open: (Screen) -> Unit) {
     val intro = rememberIntro()
     val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     if (LocalWide.current) return TwoPanes(
+        bar = { Brand(model.scanning, Modifier.enter(intro, 0)) },
         left = {
             Column(Modifier.padding(horizontal = 14.dp), Arrangement.spacedBy(16.dp)) {
-                Hero(model, open, Modifier.enter(intro, 0))
+                Hero(model, open, Modifier.enter(intro, 1))
                 Actions(model, open, Modifier.enter(intro, 2))
                 Tools(model, open, Modifier.enter(intro, 3))
             }
@@ -71,15 +71,18 @@ fun HomeScreen(model: CleanViewModel, open: (Screen) -> Unit) {
     )
     Column(
         Modifier.fillMaxSize().fadeEdges(top = statusBar + 4.dp).verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding()
-            .padding(horizontal = 14.dp).padding(top = 6.dp, bottom = 20.dp),
+            .padding(bottom = 20.dp),
     ) {
-        Hero(model, open, Modifier.enter(intro, 0))
-        Spacer(Modifier.height(16.dp))
-        Actions(model, open, Modifier.enter(intro, 2))
-        Spacer(Modifier.height(16.dp))
-        YourStorage(model, intro, open)
-        Spacer(Modifier.height(16.dp))
-        Tools(model, open, Modifier.enter(intro, 11))
+        Brand(model.scanning, Modifier.enter(intro, 0))
+        Column(Modifier.padding(horizontal = 14.dp).padding(top = 6.dp)) {
+            Hero(model, open, Modifier.enter(intro, 1))
+            Spacer(Modifier.height(16.dp))
+            Actions(model, open, Modifier.enter(intro, 2))
+            Spacer(Modifier.height(16.dp))
+            YourStorage(model, intro, open)
+            Spacer(Modifier.height(16.dp))
+            Tools(model, open, Modifier.enter(intro, 11))
+        }
     }
 }
 
@@ -105,14 +108,13 @@ private fun Hero(model: CleanViewModel, open: (Screen) -> Unit, modifier: Modifi
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                 val greeting = remember(Tone.dark) {
                     buildAnnotatedString {
-                        append("Cleanify ")
-                        withStyle(SpanStyle(color = Tone.Muted)) { append("Room\nfor what matters") }
+                        append("Room\n")
+                        withStyle(SpanStyle(color = Tone.Muted)) { append("for what matters") }
                     }
                 }
-                BasicText(greeting, Modifier.weight(1f).padding(start = 2.dp).semantics { heading() }, style = Type.Body.copy(color = Tone.Ink))
+                BasicText(greeting, Modifier.weight(1f).padding(start = 2.dp), style = Type.Body.copy(color = Tone.Ink))
                 IconButton(Line.Search, "Search files") { open(Screen.Files(Shelf.All, focusSearch = true)) }
                 ThemeButton()
-                Mark(model.scanning)
             }
             Spacer(Modifier.height(20.dp))
             HeroChip(model)

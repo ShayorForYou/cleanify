@@ -3,6 +3,7 @@ package com.shayor.cleanify.ui.kit
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.FirstBaseline
+import com.shayor.cleanify.R
 import com.shayor.cleanify.ui.bytes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -63,6 +64,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -122,6 +124,15 @@ fun Mark(busy: Boolean, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     }
 }
 
+/** The app's signature at the top of the home screen: the mark and the name, straight on the backdrop. */
+@Composable
+fun Brand(busy: Boolean, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth().height(60.dp).padding(horizontal = 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        Mark(busy, size = 38.dp)
+        Label(stringResource(R.string.app_name), Modifier.semantics { heading() }, Type.Headline)
+    }
+}
+
 /** A four-pointed star of radius 1 around the origin. */
 fun starPath() = Path().apply {
     moveTo(0f, -1f)
@@ -133,14 +144,13 @@ fun starPath() = Path().apply {
 }
 
 @Composable
-fun TopBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = { Mark(false) }) {
+fun TopBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(60.dp).padding(horizontal = 18.dp)) {
         IconButton(Line.Back, "Back", Modifier.align(Alignment.CenterStart), onBack)
         Label(
             title, Modifier.align(Alignment.Center).padding(horizontal = 60.dp).semantics { heading() },
             Type.Title,
         )
-        Box(Modifier.align(Alignment.CenterEnd)) { trailing() }
     }
 }
 

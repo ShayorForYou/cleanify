@@ -100,7 +100,7 @@ fun JunkScreen(model: CleanViewModel, open: (Screen) -> Unit, back: () -> Unit) 
         item("private") { PrivateCaches(model, privateBytes, Modifier.animateItem(fadeOutSpec = null).enter(intro, 9), open) }
         if (analysis != null && analysis.junk.isEmpty()) item("clean") { EmptyNote("No junk in your files", "There is nothing here that should go.", icon = Line.Sparkle) }
     }
-    val bar = @Composable { TopBar("Clean", back, Modifier.enter(intro, 0)) { Mark(model.scanning) } }
+    val bar = @Composable { TopBar("Clean", back, Modifier.enter(intro, 0)) }
     val pill = @Composable { Pill("Found on your phone") }
     Box(Modifier.fillMaxSize()) {
         if (LocalWide.current) TwoPanes(bar, left = { head() }, right = {
